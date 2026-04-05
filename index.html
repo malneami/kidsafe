@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KidSafe — رعاية الأطفال ومنع الإصابات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🏥</div>
+    <span class="logo-text">Kid<span>Safe</span></span>
+  </a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="فتح القائمة">☰</button>
+  <ul id="nav-menu">
+    <li><a href="#age-groups">حسب العمر</a></li>
+    <li><a href="#topics">المواضيع</a></li>
+    <li><a href="#prevention">الوقاية</a></li>
+    <li><a href="#emergency">الطوارئ</a></li>
+    <li><a href="/kidquest.html" class="nav-cta">🎮 لعبة ليو</a></li>
+    <li><a href="#quiz">اختبار سريع</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg-circles">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="hero-badge">منصة تعليمية موثوقة لصحة الطفل</div>
+  <h1>احمِ طفلك<br><em>بأمان وصحة</em></h1>
+  <p>إرشادات مبنية على الأدلة حول رعاية الأطفال، ومنع الإصابات، ونمو الطفل — لأهالي العائلات ومقدمي الرعاية.</p>
+  <div class="hero-actions">
+    <a href="#age-groups" class="btn-primary">استكشف حسب العمر ←</a>
+    <a href="#quiz" class="btn-secondary">اختبر معلوماتك</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">+12</div><div class="stat-label">دليل موضوعي</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">فئات عمرية</div></div>
+    <div class="stat"><div class="stat-num">100٪</div><div class="stat-label">مراجعة خبراء</div></div>
+    <div class="stat"><div class="stat-num">مجاني</div><div class="stat-label">دائمًا</div></div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<section id="age-groups">
+  <div class="section-tag tag-coral">تصفح حسب العمر</div>
+  <h2 class="section-title">اعثر على الإرشاد المناسب لمرحلة طفلك</h2>
+  <p class="section-sub">تتغير احتياجات الرعاية كثيرًا مع نمو الطفل. اختر الفئة العمرية للحصول على نصائح ملائمة.</p>
+  <div class="age-grid">
+    <div class="age-card c1" onclick="openModal('newborn')">
+      <div class="age-icon">🍼</div>
+      <div class="age-label">حديث الولادة</div>
+      <div class="age-range">0 – 3 أشهر</div>
+    </div>
+    <div class="age-card c2" onclick="openModal('infant')">
+      <div class="age-icon">🧸</div>
+      <div class="age-label">رضيع</div>
+      <div class="age-range">4 – 12 شهرًا</div>
+    </div>
+    <div class="age-card c3" onclick="openModal('toddler')">
+      <div class="age-icon">🚶</div>
+      <div class="age-label">طفل صغير يمشي</div>
+      <div class="age-range">1 – 3 سنوات</div>
+    </div>
+    <div class="age-card c4" onclick="openModal('preschool')">
+      <div class="age-icon">🎨</div>
+      <div class="age-label">ما قبل المدرسة</div>
+      <div class="age-range">3 – 5 سنوات</div>
+    </div>
+    <div class="age-card c5" onclick="openModal('schoolage')">
+      <div class="age-icon">📚</div>
+      <div class="age-label">سن المدرسة</div>
+      <div class="age-range">6 – 12 سنة</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="topics">
+  <div class="section-tag tag-teal">المواضيع الأساسية</div>
+  <h2 class="section-title">ماذا تريد أن تتعلم؟</h2>
+  <p class="section-sub">من الصحة اليومية إلى منع الإصابات — استكشف الأدلة مع <strong>استماع عربي</strong> و<strong>فيديو توعوي</strong> داخل كل موضوع (حيث يتوفر).</p>
+  <div class="topics-grid">
+    <div class="topic-card" onclick="openModal('falls')">
+      <div class="topic-card-meta" aria-hidden="true"><span title="استماع">🎧</span><span title="فيديو">🎬</span></div>
+      <div class="card-accent accent-coral">🩹</div>
+      <h3>منع السقوط</h3>
+      <p>السقوط السبب الأول للإصابة لدى الأطفال دون الخامسة. تعلم تأمين المنزل غرفة بغرفة وتقليل المخاطر أثناء اللعب.</p>
+      <span class="learn-more">← اعرف المزيد</span>
+    </div>
+    <div class="topic-card" onclick="openModal('choking')">
+      <div class="topic-card-meta" aria-hidden="true"><span title="استماع">🎧</span><span title="فيديو">🎬</span></div>
+      <div class="card-accent accent-teal">🫁</div>
+      <h3>الاختناق وسلامة المجرى الهوائي</h3>
+      <p>تعرّف على الأطعمة عالية الخطورة حسب العمر، وآداب الأكل الآمنة، وماذا تفعل عند اختناق — بما في ذلك مناورة هايم ليخ.</p>
+      <span class="learn-more">← اعرف المزيد</span>
+    </div>
+    <div class="topic-card" onclick="openModal('burns')">
+      <div class="topic-card-meta" aria-hidden="true"><span title="استماع">🎧</span><span title="فيديو">🎬</span></div>
+      <div class="card-accent accent-gold">🔥</div>
+      <h3>منع الحروق والسكب الحراري</h3>
+      <p>سوائل ساخنة والمواقد والمقابس — خطوات عملية للوقاية من الحروق والإسعافات الأولية للسكب البسيط في المنزل.</p>
+      <span class="learn-more">← اعرف المزيد</span>
+    </div>
+    <div class="topic-card" onclick="openModal('drowning')">
+      <div class="topic-card-meta" aria-hidden="true"><span title="استماع">🎧</span><span title="فيديو">🎬</span></div>
+      <div class="card-accent accent-lilac">🌊</div>
+      <h3>السلامة في الماء ومنع الغرق</h3>
+      <p>الغرق سريع وصامت. سياج المسبح، إرشادات الإشراف، الجاهزية للسباحة، ونصائح للاستجابة المنقذة للحياة.</p>
+      <span class="learn-more">← اعرف المزيد</span>
+    </div>
+    <div class="topic-card" onclick="openModal('car')">
+      <div class="topic-card-meta" aria-hidden="true"><span title="استماع">🎧</span><span title="فيديو">🎬</span></div>
+      <div class="card-accent accent-green">🚗</div>
+      <h3>مقعد السيارة والسلامة المرورية</h3>
+      <p>المقعد الصحيح قد يقلل خطر الوفاة بنسبة تصل إلى 71٪. التركيب، الانتقال بين الأنواع، وقواعد المقعد المرتفع.</p>
+      <span class="learn-more">← اعرف المزيد</span>
+    </div>
+    <div class="topic-card" onclick="openModal('vaccines')">
+      <div class="topic-card-meta" aria-hidden="true"><span title="استماع">🎧</span><span title="فيديو">🎬</span></div>
+      <div class="card-accent accent-coral">💉</div>
+      <h3>التطعيمات والرعاية الوقائية</h3>
+      <p>التزم بالجدول الموصى به، افهم ما تحمي منه كل تطعيم، وتعامل مع الأعراض البسيطة بعد التطعيم.</p>
+      <span class="learn-more">← اعرف المزيد</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="prevention" class="prevention-wrap">
+  <div>
+    <div class="section-tag tag-gold">منع الإصابات</div>
+    <h2 class="section-title">أهم الإجراءات لحماية طفلك</h2>
+    <p class="section-sub">معظم إصابات الطفولة يمكن الوقاية منها. هذه الخطوات تحدث أكبر فرق.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot">1</div>
+      <h4>تركيب بوابات أمان على السلالم</h4>
+      <p>استخدم بوابات مثبتة بالمسامير (وليس الضغط فقط) أعلى السلالم منذ بدء الزحف.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">2</div>
+      <h4>تثبيت الأثاث على الحائط</h4>
+      <p>إصابات الانقلاب تسبب وفيات. ثبّت كل الأثاث الثقيل — رفوف، خزائن، تلفزيون — على عوارض الحائط.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">3</div>
+      <h4>إبقاء الأدوية في أماكن مقفلة</h4>
+      <p>خزّن الأدوية والفيتامينات في حاويات مقاومة للأطفال ومقفلة، بعيدة عن الأنظار والوصول — بما في ذلك منزل الأجداد.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">4</div>
+      <h4>الإشراف الدائم على اللعب بالماء</h4>
+      <p>كن على بُعد ذراع من الطفل في الماء وعنده. أفرغ الحوض والدلاء والمسبح الصغير فور الانتهاء.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">5</div>
+      <h4>استخدام خوذ مناسبة للعمر</h4>
+      <p>للدراجة والسكوتر والتزلج: خوذة ملائمة الحجم ومعتمدة (مثل CPSC) في كل مرة — بلا استثناء.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">6</div>
+      <h4>التحقق من تصنيف عمر اللعبة</h4>
+      <p>القطع الصغيرة والمغناطيسات وبطاريات الأزرار خطيرة لمن دون 3 سنوات. تحقق من ملصق العمر قبل الشراء.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section>
+  <div class="section-tag tag-green">السلامة المنزلية</div>
+  <h2 class="section-title">قائمة تحقق غرفة بغرفة</h2>
+  <p class="section-sub">اطبع القوائم وضع علامة — غرفة بغرفة — لجعل منزلك أكثر أمانًا لطفلك.</p>
+  <div class="checklist-grid">
+    <div class="checklist-card">
+      <h4>🍳 المطبخ</h4>
+      <ul>
+        <li><span class="check-icon">✓</span>أغطية مقابس الموقد مثبتة</li>
+        <li><span class="check-icon">✓</span>مواد التنظيف في خزانة مقفلة</li>
+        <li><span class="check-icon">✓</span>أدوات حادة بعيدة عن المتناول</li>
+        <li><span class="check-icon">✓</span>لا أسلاك معلقة من الأجهزة</li>
+        <li><span class="check-icon">✓</span>كرسي طعام بحزام خمس نقاط</li>
+      </ul>
+    </div>
+    <div class="checklist-card">
+      <h4>🛁 الحمام</h4>
+      <ul>
+        <li><span class="check-icon">✓</span>الماء الساخن دون 48°م (120°ف)</li>
+        <li><span class="check-icon">✓</span>بساط مانع للانزلاق في الحوض</li>
+        <li><span class="check-icon">✓</span>قفل غطاء المرحاض</li>
+        <li><span class="check-icon">✓</span>الأدوية في خزانة مقفلة</li>
+        <li><span class="check-icon">✓</span>الباب مقفل عند عدم الاستخدام</li>
+      </ul>
+    </div>
+    <div class="checklist-card">
+      <h4>🛏 غرفة النوم / الحضانة</h4>
+      <ul>
+        <li><span class="check-icon">✓</span>مرتبة سرير أطفال صلبة ومستوية (بدون حواجز ناعمة)</li>
+        <li><span class="check-icon">✓</span>الأثاث مثبت على الحائط</li>
+        <li><span class="check-icon">✓</span>حماية النوافذ في الطوابق العليا</li>
+        <li><span class="check-icon">✓</span>لا أسلاك فضفاضة قرب مكان النوم</li>
+        <li><span class="check-icon">✓</span>كاشف دخان قريب ومجرّب</li>
+      </ul>
+    </div>
+    <div class="checklist-card">
+      <h4>🌳 الخارج / الحديقة</h4>
+      <ul>
+        <li><span class="check-icon">✓</span>المسبح مسيج من الجهات الأربع</li>
+        <li><span class="check-icon">✓</span>معدات الملعب مناسبة للعمر</li>
+        <li><span class="check-icon">✓</span>واقٍ شمسي (SPF 30+)</li>
+        <li><span class="check-icon">✓</span>أدوات الحديقة والكيماويات مخزنة</li>
+        <li><span class="check-icon">✓</span>طارد حشرات مناسب لعمر الطفل</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div style="padding: 0 2rem; max-width:1100px; margin:0 auto;">
+  <div class="emergency-banner" id="emergency">
+    <div class="emergency-icon">🚨</div>
+    <div>
+      <h3>متى تتصل بخدمات الطوارئ؟</h3>
+      <p>في أي حالة تهدد الحياة، اتصل برقم الطوارئ المحلي فورًا (مثل 911 أو 997 حسب بلدك). معرفة العلامات قد تنقذ حياة طفلك.</p>
+      <div class="emergency-steps">
+        <span class="e-step">صعوبة في التنفس</span>
+        <span class="e-step">فقدان الوعي أو عدم الاستجابة</span>
+        <span class="e-step">نوبات تشنجية</span>
+        <span class="e-step">اشتباه تسمم</span>
+        <span class="e-step">رد فعل تحسسي شديد</span>
+        <span class="e-step">إصابة رأس مع ارتباك</span>
+        <span class="e-step">اختناق دون تحسن</span>
+        <span class="e-step">حمى عالية لحديث الولادة</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" style="margin-top:3rem;" />
+
+<section id="quiz" style="max-width:700px; margin:0 auto; padding:4rem 2rem;">
+  <div class="quiz-box">
+    <h3>اختبر معلوماتك في السلامة 🧠</h3>
+    <p>اختبار سريع للأهالي — إلى أي مدى أنتم مستعدون لمنع الإصابات الشائعة لدى الأطفال؟</p>
+    <div id="quiz-q" style="font-size:1rem; font-weight:700; color:rgba(255,255,255,0.9); margin-bottom:1.2rem; line-height:1.75;"></div>
+    <button type="button" class="quiz-read-btn" id="quiz-read-btn" aria-label="قراءة السؤال بصوت عالٍ">🔊 اقرأ السؤال</button>
+    <div class="quiz-options" id="quiz-opts"></div>
+    <div class="quiz-answer" id="quiz-ans"></div>
+    <br/>
+    <button type="button" class="btn-primary" onclick="nextQ()" style="margin-top:0.5rem;">السؤال التالي ←</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Kid<span>Safe</span></div>
+  <p>هذه المنصة تقدم محتوى تعليميًا للأهالي ومقدمي الرعاية. لا يغني عن استشارة مختص رعاية صحية مؤهل. استشر طبيب الأطفال للإرشاد الشخصي.</p>
+  <div class="footer-links">
+    <a href="#">من نحن</a>
+    <a href="#">إخلاء مسؤولية طبية</a>
+    <a href="#">الخصوصية</a>
+    <a href="#">اتصل بنا</a>
+    <a href="/kidquest.html">لعبة KidQuest للأطفال</a>
+    <a href="#">إرشادات AAP</a>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal" onclick="overlayClose(event)">
+  <div class="modal modal--rich" id="modal-inner" onclick="event.stopPropagation()">
+    <button type="button" class="modal-close" onclick="closeModalNow()" aria-label="إغلاق">✕</button>
+    <h2 id="modal-title"></h2>
+    <div class="modal-toolbar">
+      <button type="button" class="modal-tool-btn" id="modal-read-btn" aria-pressed="false">
+        🎧 استمع للدرس
+      </button>
+      <button type="button" class="modal-tool-btn modal-tool-btn--ghost" id="modal-stop-speech" hidden>
+        إيقاف الصوت
+      </button>
+    </div>
+    <div class="modal-tabs" role="tablist" aria-label="عرض المحتوى">
+      <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-tab="text" id="tab-text">النص</button>
+      <button type="button" class="modal-tab" role="tab" aria-selected="false" data-tab="media" id="tab-media">فيديو ومراجع</button>
+    </div>
+    <div class="modal-panel" id="modal-panel-text" role="tabpanel" aria-labelledby="tab-text">
+      <p id="modal-desc"></p>
+      <ul id="modal-list"></ul>
+    </div>
+    <div class="modal-panel hidden" id="modal-panel-media" role="tabpanel" aria-labelledby="tab-media">
+      <div class="modal-video-shell" id="modal-video-shell">
+        <div class="modal-video-ratio">
+          <iframe
+            id="modal-youtube"
+            title="فيديو توعوي"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <p class="modal-video-caption" id="modal-video-caption"></p>
+      </div>
+      <div class="modal-video-fallback hidden" id="modal-video-fallback">
+        <div class="modal-fallback-visual" aria-hidden="true">▶</div>
+        <p>لا يوجد فيديو مضمّن لهذا الموضوع حاليًا. يمكنك البحث عن مقاطع توعوية معتمدة من جهات صحية موثوقة.</p>
+      </div>
+      <a class="modal-external-link" id="modal-video-search" target="_blank" rel="noopener noreferrer" href="#">بحث فيديوهات ذات صلة على يوتيوب ↗</a>
+      <p class="modal-media-disclaimer">المحتوى المرئي والصوتي للتثقيف فقط ولا يغني عن دورة إسعافات معتمدة أو استشارة طبيب الأطفال.</p>
+    </div>
+  </div>
+</div>
+
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

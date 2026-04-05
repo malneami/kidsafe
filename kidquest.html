@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidQuest — مغامرة الخوذة مع ليو 🦁</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Reem+Kufi+Fun:wght@700&display=swap" rel="stylesheet" />
+</head>
+<body class="kidquest-body">
+  <a href="/" class="kq-back">← العودة إلى KidSafe</a>
+
+  <header class="kq-header">
+    <div class="kq-mascot" id="kq-mascot" aria-hidden="true">🦁</div>
+    <div class="kq-brand">
+      <h1>KidQuest</h1>
+      <p>قصة مغامرة · تعلّم وأنت تلعب 🎭</p>
+    </div>
+    <div class="kq-stars-total" id="kq-total-stars" aria-live="polite">⭐ 0</div>
+  </header>
+
+  <nav class="kq-progress" aria-label="تقدم اللعبة">
+    <button type="button" class="kq-step-dot active" data-step="0" aria-current="step">١</button>
+    <span class="kq-step-line"></span>
+    <button type="button" class="kq-step-dot" data-step="1">٢</button>
+    <span class="kq-step-line"></span>
+    <button type="button" class="kq-step-dot" data-step="2">٣</button>
+    <span class="kq-step-line"></span>
+    <button type="button" class="kq-step-dot" data-step="3">٤</button>
+    <span class="kq-step-line"></span>
+    <button type="button" class="kq-step-dot" data-step="4">٥</button>
+    <span class="kq-step-line"></span>
+    <button type="button" class="kq-step-dot" data-step="5">٦</button>
+  </nav>
+
+  <main class="kq-main">
+    <!-- 1: Story -->
+    <section class="kq-panel kq-panel--active" id="kq-panel-0" data-step="0">
+      <div class="kq-card kq-story">
+        <h2>🌟 مقدمة المغامرة</h2>
+        <div class="kq-story-text" id="kq-story-text"></div>
+        <p class="kq-story-teaser" id="kq-story-teaser"></p>
+        <button type="button" class="kq-btn kq-btn--primary kq-btn--pulse" id="kq-start-game">ادخل الحديقة السرّية! 🎮</button>
+        <!-- 💡 Designer Note: يمكن تحريك ليو بـ CSS transform عند hover وعند الضغط -->
+      </div>
+    </section>
+
+    <!-- 2: Spot the danger -->
+    <section class="kq-panel" id="kq-panel-1" data-step="1" hidden>
+      <div class="kq-card">
+        <div class="kq-story-hook" id="kq-hook-1" hidden></div>
+        <h2>🎮 اضغط على الخطر المخفي!</h2>
+        <p class="kq-lead">في الحديقة 🌳 هناك أشياء قد تؤذينا عند ركوب الدراجة أو السكوتر. اضغط على 5 أماكن واكتشف الخطر — وستربح نجمة ⭐ لكل اكتشاف!</p>
+        <div class="kq-scene" id="kq-scene" role="application" aria-label="مشهد الحديقة">
+          <div class="kq-scene-bg" aria-hidden="true"></div>
+          <button type="button" class="kq-hotspot" style="left: 12%; top: 58%;" data-h="0" aria-label="منطقة قرب الدراجة"></button>
+          <button type="button" class="kq-hotspot" style="left: 38%; top: 72%;" data-h="1" aria-label="منطقة الممر"></button>
+          <button type="button" class="kq-hotspot" style="left: 55%; top: 48%;" data-h="2" aria-label="منطقة السكوتر"></button>
+          <button type="button" class="kq-hotspot" style="left: 72%; top: 65%;" data-h="3" aria-label="منطقة الألعاب"></button>
+          <button type="button" class="kq-hotspot" style="left: 88%; top: 42%;" data-h="4" aria-label="منطقة المقعد"></button>
+        </div>
+        <p class="kq-counter" id="kq-hazard-count">النجوم: 0 / 5</p>
+        <button type="button" class="kq-btn kq-btn--primary" id="kq-spot-next" disabled>التالي: التحدي 🧠</button>
+      </div>
+    </section>
+
+    <!-- 3: Quiz -->
+    <section class="kq-panel" id="kq-panel-2" data-step="2" hidden>
+      <div class="kq-card">
+        <div class="kq-story-hook" id="kq-hook-2" hidden></div>
+        <h2>🧠 صح أم خطأ؟</h2>
+        <p class="kq-quiz-num" id="kq-quiz-num">السؤال 1 من 6</p>
+        <p class="kq-quiz-q" id="kq-quiz-q"></p>
+        <div class="kq-quiz-btns">
+          <button type="button" class="kq-btn kq-btn--tf kq-btn--true" id="kq-quiz-true">✅ صح</button>
+          <button type="button" class="kq-btn kq-btn--tf kq-btn--false" id="kq-quiz-false">❌ خطأ</button>
+        </div>
+        <div class="kq-feedback" id="kq-quiz-feedback" role="status"></div>
+        <button type="button" class="kq-btn kq-btn--ghost" id="kq-quiz-next" hidden>السؤال التالي</button>
+      </div>
+    </section>
+
+    <!-- 4: Match -->
+    <section class="kq-panel" id="kq-panel-3" data-step="3" hidden>
+      <div class="kq-card">
+        <div class="kq-story-hook" id="kq-hook-3" hidden></div>
+        <h2>🎨 وصّل الزوج الصحيح!</h2>
+        <p class="kq-lead">اضغط بطاقة ثم بطاقة أخرى. إذا تطابقت القاعدة مع الفعل — ياي! 🎉</p>
+        <div class="kq-match-grid" id="kq-match-grid"></div>
+        <p class="kq-counter" id="kq-match-count">الأزواج: 0 / 4</p>
+        <button type="button" class="kq-btn kq-btn--primary" id="kq-match-next" disabled>التالي: الجائزة 🏅</button>
+      </div>
+    </section>
+
+    <!-- 5: Badge & certificate -->
+    <section class="kq-panel" id="kq-panel-4" data-step="4" hidden>
+      <div class="kq-card kq-reward">
+        <div class="kq-story-hook kq-story-hook--gold" id="kq-hook-4" hidden></div>
+        <div class="kq-badge-anim" id="kq-badge">🏅</div>
+        <h2>أحسنت! أنت بطل سلامة!</h2>
+        <p class="kq-badge-desc">شارة <strong>«نجم الخوذة الذكي»</strong> 🌟 — تعني أنك تعرف كيف تحمي رأسك وتلعب بأمان.</p>
+        <p class="kq-superpower">🦸 قوتك الخارقة: <em>«أحمي دماغي وأبتسم وأركب بثقة!»</em></p>
+        <label class="kq-label" for="kq-child-name">اكتب اسمك البطل:</label>
+        <input type="text" id="kq-child-name" class="kq-input" placeholder="مثال: سارة" maxlength="24" />
+        <button type="button" class="kq-btn kq-btn--primary" id="kq-make-cert">اصنع شهادتي ✨</button>
+        <div class="kq-certificate hidden" id="kq-certificate">
+          <div class="kq-cert-inner">
+            <p class="kq-cert-title">شهادة تقدير</p>
+            <p class="kq-cert-body" id="kq-cert-text"></p>
+            <p class="kq-cert-foot">KidQuest × KidSafe</p>
+          </div>
+        </div>
+        <button type="button" class="kq-btn kq-btn--secondary" id="kq-to-song">الأغنية 🎵</button>
+      </div>
+    </section>
+
+    <!-- 6: Song -->
+    <section class="kq-panel" id="kq-panel-5" data-step="5" hidden>
+      <div class="kq-card kq-song-card">
+        <div class="kq-story-hook kq-story-hook--song" id="kq-hook-5" hidden></div>
+        <h2>🎵 أنشودة ليو عن الخوذة</h2>
+        <div class="kq-song-lyrics" id="kq-song-lyrics"></div>
+        <p class="kq-song-motions" id="kq-song-motions"></p>
+        <button type="button" class="kq-btn kq-btn--secondary" id="kq-listen-song">🔊 استمع للأنشودة</button>
+        <p class="kq-cheer">ياااي! أنت مذهل! 🦁✨</p>
+        <button type="button" class="kq-btn kq-btn--primary" id="kq-play-again">العب من جديد 🔄</button>
+        <details class="kq-parent-pack">
+          <summary>🎨 صفحة أنشطة للطباعة — للوالدين</summary>
+          <div class="kq-parent-inner">
+            <p><strong>تلوين:</strong> مشهد حديقة فيه دراجة وسكوتر وطفل يرتدي خوذة ملونة — يطلب من الطفل تلوين الخوذة بلون لامع ولون السماء أزرق فاتح.</p>
+            <p><strong>طابق الزوجين:</strong> عمود «قاعدة الأمان» وعمود «الفعل الصحيح» — أوصل: «قبل الركوب» ↔ «أرتدي الخوذة»، «خوذة مكسورة» ↔ «نستبدلها»، «سرعة كبيرة» ↔ «أبطئ»، «الشارع» ↔ «مع كبير».</p>
+            <p><strong>ارسم بطلك:</strong> ارسم نفسك وأنت ترتدي الخوذة بجانب ليو الأسد 🦁 — وأضف ابتسامة كبيرة!</p>
+            <p class="kq-parent-note">💡 للمطور: صدّر PDF من نفس التخطيط أو اربط بطباعة <code>window.print()</code> على منطقة الشهادة.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hazard reveal modal -->
+  <div class="kq-overlay hidden" id="kq-hazard-overlay" role="dialog" aria-modal="true">
+    <div class="kq-pop">
+      <h3 id="kq-pop-title"></h3>
+      <p class="kq-pop-leo" id="kq-pop-leo"></p>
+      <p id="kq-pop-why"></p>
+      <p id="kq-pop-fix"></p>
+      <button type="button" class="kq-btn kq-btn--primary" id="kq-pop-close">فهمت! ⭐</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/kidquest.js"></script>
+  <!--
+  💡 Designer Notes (للمطورين):
+  - القسم 1: يمكن استبدال النص بـ Lottie للأسد أو SVG متحرك.
+  - القسم 2: استخدم canvas/WebGL لاحقًا لطبقات أعمق؛ النقاط الحالية نسب مئوية للتجاوب.
+  - القسم 3: أضف أصواتاً خفيفة (Web Audio) عند الإجابة الصحيحة.
+  - القسم 4: سحب وإفلات (drag-drop) يحسن التفاعل على الشاشات الكبيرة.
+  - القسم 5: طباعة الشهادة عبر window.print() على .kq-certificate.
+  - القسم 6: تسجيل صوتي TTS عربي لنفس النص عبر speechSynthesis.
+  -->
+</body>
+</html>
